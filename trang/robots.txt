@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Không cho phép dùng nội dung trang để huấn luyện mô hình AI
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: Timpibot
+Disallow: /
+
+Sitemap: https://kns-ten-mien.invalid/sitemap.xml

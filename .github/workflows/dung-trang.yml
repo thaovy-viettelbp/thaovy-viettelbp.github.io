@@ -1,0 +1,41 @@
+name: Dựng trang
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dang.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ghép hồ sơ AM vào bộ trang
+        id: ghep
+        run: node cong-cu/ghep-ho-so.mjs
+      - name: Đóng dấu tên miền lên ảnh bài viết
+        if: steps.ghep.outputs.co == '1'
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 cong-cu/dong-dau.py _site "${{ steps.ghep.outputs.host }}" assets/bai-viet
+      - uses: actions/configure-pages@v5
+        if: steps.ghep.outputs.co == '1'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.ghep.outputs.co == '1'
+        with:
+          path: _site
+      - id: dang
+        if: steps.ghep.outputs.co == '1'
+        uses: actions/deploy-pages@v4
