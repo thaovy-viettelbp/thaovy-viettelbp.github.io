@@ -949,6 +949,7 @@ body{padding-bottom:0}
 .kh-chip.c1::before,.kh-chip.c2::before{right:100%}
 .kh-chip.c4::before,.kh-chip.c5::before{left:100%}
 .kh-chip.c3::before{right:100%}
+@media (min-width:1081px){.kh-chip.c1,.kh-chip.c2,.kh-chip.c3{left:85%;right:auto;min-width:108px}.kh-chip.c4,.kh-chip.c5{right:85%;left:auto;min-width:192px}.kh-chip.c1{top:13%}.kh-chip.c2{top:31%}.kh-chip.c3{top:49%}.kh-chip.c4{top:22%}.kh-chip.c5{top:40%}}
 @media (prefers-reduced-motion:no-preference){.kh-chip{animation:kh-noi 2.8s ease-in-out infinite alternate}.kh-chip.c2{animation-delay:-.6s}.kh-chip.c3{animation-delay:-1.2s}.kh-chip.c4{animation-delay:-1.8s}.kh-chip.c5{animation-delay:-2.4s}}
 .kh-anh figcaption{position:relative;z-index:3;line-height:1.25;text-align:center;background:#fff;border:1px solid var(--ke);border-radius:12px;padding:7px 14px;margin:-26px 0 16px;box-shadow:var(--bong)}
 .kh-anh figcaption b{display:block;font-size:14px}
