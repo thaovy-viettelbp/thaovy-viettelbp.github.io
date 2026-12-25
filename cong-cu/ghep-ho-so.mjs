@@ -44,8 +44,8 @@ let host = String(hs.tenMienRieng || "").trim().toLowerCase().replace(/^https?:\
 if (host && !/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(host)) dung("Tên miền riêng chưa đúng: " + host);
 if (!host) {
   if (!chu_kho) dung("Không xác định được tài khoản GitHub.");
-  if (kho.toLowerCase() !== chu_kho + ".github.io") dung(`Tên kho phải là ${chu_kho}.github.io (đang là ${kho}). Vào Settings của kho, đổi Repository name.`);
-  host = chu_kho + ".github.io";
+    host = chu_kho + ".github.io";
+  if (kho.toLowerCase() !== host) host += "/" + kho;
 }
 if (hs.github && chu_kho && String(hs.github).toLowerCase() !== chu_kho) dung(`Tên tài khoản GitHub trong hồ sơ (${hs.github}) khác tài khoản của kho (${chu_kho}). Điền lại phiếu với tên ${chu_kho}, tải tệp hồ sơ mới lên.`);
 const tenMien = "https://" + host;
